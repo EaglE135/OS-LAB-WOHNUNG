@@ -56,3 +56,4 @@ Si no configuras Supabase, la app arranca con datos de muestra y localStorage. �
 ## Coste
 
 Free tier de Supabase + Vercel + GitHub Actions (público) + Gmail = 0 €/año indefinido.
+# OS-LAB-WOHNUNG
