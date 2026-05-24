@@ -1,0 +1,44 @@
+name: Email Worker
+
+# Corre el worker cada 15 minutos.
+# En repos PÚBLICOS los minutos son ilimitados.
+# En privados se gastarían ~3000 min/mes (free tier solo da 2000) → haz tu repo público.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:        # permite lanzarlo manualmente desde la web de GitHub
+
+permissions:
+  contents: read
+
+concurrency:
+  group: email-worker
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: worker/package.json
+
+      - name: Install worker deps
+        working-directory: worker
+        run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Run worker
+        working-directory: worker
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SECRETS_PEPPER: ${{ secrets.SECRETS_PEPPER }}
+        run: node index.js

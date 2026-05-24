@@ -1,0 +1,14 @@
+{
+  "name": "wohnung-admin-os-worker",
+  "version": "10.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "imapflow": "^1.0.158",
+    "mailparser": "^3.7.1"
+  }
+}
